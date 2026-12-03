@@ -50,10 +50,8 @@ func png(_ size: Int, mask: String = "none") -> Data {
     }
     return bitmap.representation(using: .png, properties: [:])!
 }
-for (density, size) in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)] {
-    try write(png(size), "android/app/src/main/res/mipmap-\(density)/ic_launcher.png")
-}
-for platform in ["ios", "macos"] {
+do {
+    let platform = "macos"
     let directory = "\(platform)/Runner/Assets.xcassets/AppIcon.appiconset"
     let catalog = try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("\(directory)/Contents.json"))) as! [String: Any]
     for image in catalog["images"] as! [[String: String]] {
@@ -78,47 +76,6 @@ for (index, size) in sizes.enumerated() {
 }
 for data in payloads { ico += data }
 try write(ico, "windows/runner/resources/app_icon.ico")
-let pathData = icon.polygons.map { polygon in
-    polygon.enumerated().map { index, point in
-        "\(index == 0 ? "M" : "L")\(point[0]),\(point[1])"
-    }.joined(separator: " ") + " Z"
-}.joined(separator: " ")
-// 중앙 72dp를 원본 캔버스로 사용해 런처 마스크 적용 후 비례를 유지한다.
-let viewport = icon.canvas * 1.5
-let inset = icon.canvas * 0.25
-let vector = """
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="\(viewport)" android:viewportHeight="\(viewport)">
-  <group android:translateX="\(inset)" android:translateY="\(inset)">
-    <path android:fillColor="#\(icon.foreground)" android:pathData="\(pathData)"/>
-  </group>
-</vector>
-
-"""
-try write(Data(vector.utf8), "android/app/src/main/res/drawable/ic_launcher_foreground.xml")
-try write(Data(vector.replacingOccurrences(of: "#\(icon.foreground)", with: "#FFFFFF").utf8), "android/app/src/main/res/drawable/ic_launcher_monochrome.xml")
-let notification = """
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp" android:viewportWidth="576" android:viewportHeight="576">
-  <group android:translateX="-224" android:translateY="-224">
-    <path android:fillColor="#FFFFFF" android:pathData="\(pathData)"/>
-  </group>
-</vector>
-
-"""
-try write(Data(notification.utf8), "android/app/src/main/res/drawable/ic_stat_3lines.xml")
-try write(Data("<resources><color name=\"ic_launcher_background\">#\(icon.background)</color></resources>\n".utf8), "android/app/src/main/res/values/ic_launcher_colors.xml")
-for version in [26,33] {
-    let monochrome = version == 33 ? "  <monochrome android:drawable=\"@drawable/ic_launcher_monochrome\"/>\n" : ""
-    let adaptive = """
-    <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-      <background android:drawable="@color/ic_launcher_background"/>
-      <foreground android:drawable="@drawable/ic_launcher_foreground"/>
-    \(monochrome)</adaptive-icon>
-
-    """
-    try write(Data(adaptive.utf8), "android/app/src/main/res/mipmap-anydpi-v\(version)/ic_launcher.xml")
-}
 for size in [48,192,1024] { try write(png(size), "tool/branding/previews/icon-\(size).png") }
 for mask in ["circle","rounded"] { try write(png(192, mask: mask), "tool/branding/previews/adaptive-\(mask).png") }
-print("Generated Android/iOS/macOS/web/Windows icons and adaptive previews from icon.json")
+print("Generated macOS/web/Windows icons and adaptive previews from icon.json")

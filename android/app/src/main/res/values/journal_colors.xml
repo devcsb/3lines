@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="journal_paper">#F8F7F2</color>
+    <color name="journal_ink">#242F28</color>
+    <color name="journal_action">#41604E</color>
+    <color name="journal_muted">#505B51</color>
+    <color name="journal_line">#D4DAD0</color>
+    <color name="journal_chip">#E7EDE2</color>
+</resources>

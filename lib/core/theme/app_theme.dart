@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'journal_palette.dart';
+
 class AppTheme {
   // ── Brand palette ──────────────────────────────────────────────
   // Warm sage-green base with neutral warm grays.
   // Inspired by premium journaling apps (Day One, Bear, Calm).
 
-  static const _seedLight = Color(0xFF5B6E5D); // muted sage
-  static const _seedDark = Color(0xFF9DB4A0);
+  static const _seedLight = JournalPalette.actionLight; // muted sage
+  static const _seedDark = JournalPalette.actionDark;
 
   // ── Milestone accent seeds ──────────────────────────────────────
   // Warm Dusk (7-day streak), Ocean Calm (30-day), Forest Deep (100-day)
@@ -48,7 +50,13 @@ class AppTheme {
       seedColor: seed,
       brightness: Brightness.light,
     );
-    return _buildTheme(scheme);
+    return _buildTheme(
+      scheme.copyWith(
+        surface: JournalPalette.paper,
+        onSurface: JournalPalette.inkLight,
+        onSurfaceVariant: JournalPalette.mutedLight,
+      ),
+    );
   }
 
   /// Returns dark theme for the given accent name.
@@ -62,7 +70,13 @@ class AppTheme {
       seedColor: seed,
       brightness: Brightness.dark,
     );
-    return _buildTheme(scheme);
+    return _buildTheme(
+      scheme.copyWith(
+        surface: JournalPalette.night,
+        onSurface: JournalPalette.inkDark,
+        onSurfaceVariant: JournalPalette.mutedDark,
+      ),
+    );
   }
 
   // ── Light ──────────────────────────────────────────────────────
@@ -85,9 +99,9 @@ class AppTheme {
       onError: Colors.white,
       errorContainer: Color(0xFFFFDAD6),
       onErrorContainer: Color(0xFF410002),
-      surface: Color(0xFFFAF9F6), // warm off-white
-      onSurface: Color(0xFF1C1B19),
-      onSurfaceVariant: Color(0xFF4A4740),
+      surface: JournalPalette.paper, // warm off-white
+      onSurface: JournalPalette.inkLight,
+      onSurfaceVariant: JournalPalette.mutedLight,
       outline: Color(0xFFCBC6BD),
       outlineVariant: Color(0xFFE3DED6),
       shadow: Color(0xFF000000),
@@ -101,7 +115,7 @@ class AppTheme {
       surfaceContainerLow: Color(0xFFF7F4EC),
       surfaceContainerLowest: Colors.white,
       surfaceDim: Color(0xFFDDD9D1),
-      surfaceBright: Color(0xFFFAF9F6),
+      surfaceBright: JournalPalette.paper,
     );
 
     return _buildTheme(colorScheme);
@@ -127,9 +141,9 @@ class AppTheme {
       onError: Color(0xFF690005),
       errorContainer: Color(0xFF93000A),
       onErrorContainer: Color(0xFFFFDAD6),
-      surface: Color(0xFF141312), // deep warm black
-      onSurface: Color(0xFFE6E2DA),
-      onSurfaceVariant: Color(0xFFCBC6BD),
+      surface: JournalPalette.night, // deep warm black
+      onSurface: JournalPalette.inkDark,
+      onSurfaceVariant: JournalPalette.mutedDark,
       outline: Color(0xFF949088),
       outlineVariant: Color(0xFF4A4740),
       shadow: Color(0xFF000000),
@@ -142,7 +156,7 @@ class AppTheme {
       surfaceContainer: Color(0xFF23211D),
       surfaceContainerLow: Color(0xFF1D1B18),
       surfaceContainerLowest: Color(0xFF0F0E0C),
-      surfaceDim: Color(0xFF141312),
+      surfaceDim: JournalPalette.night,
       surfaceBright: Color(0xFF3A3832),
     );
 

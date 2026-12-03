@@ -159,17 +159,6 @@ class _EmotionPickerState extends State<EmotionPicker> {
                                                       ),
                                                 width: isSelected ? 2.0 : 1.5,
                                               ),
-                                              boxShadow: isSelected
-                                                  ? [
-                                                      BoxShadow(
-                                                        color: color.withValues(
-                                                          alpha: 0.35,
-                                                        ),
-                                                        blurRadius: 10,
-                                                        spreadRadius: 1,
-                                                      ),
-                                                    ]
-                                                  : null,
                                             ),
                                             child: Center(
                                               child: Icon(

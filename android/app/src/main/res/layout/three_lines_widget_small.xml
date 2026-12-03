@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="3Lines"
-        android:textColor="#5B6E5D"
+        android:textColor="@color/journal_action"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:text="시작해볼까요"
-        android:textColor="#1C1B1A"
+        android:textColor="@color/journal_ink"
         android:textSize="22sp"
         android:textStyle="bold" />
 
@@ -34,6 +34,6 @@
         android:ellipsize="end"
         android:maxLines="2"
         android:text="오늘 한 줄만 적어도 돼요"
-        android:textColor="#5C5A57"
+        android:textColor="@color/journal_muted"
         android:textSize="12sp" />
 </LinearLayout>

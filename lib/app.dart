@@ -17,13 +17,15 @@ export 'app/router.dart'
         routerProvider;
 
 class ThreeLinesApp extends ConsumerWidget {
-  const ThreeLinesApp({super.key});
+  const ThreeLinesApp({super.key, this.initialThemeMode = ThemeMode.system});
+
+  final ThemeMode initialThemeMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final themeAsync = ref.watch(themeNotifierProvider);
-    final mode = themeAsync.value ?? ThemeMode.system;
+    final mode = themeAsync.value ?? initialThemeMode;
     final accent = ref.watch(accentThemeProvider).value ?? 'sage';
 
     return MaterialApp.router(

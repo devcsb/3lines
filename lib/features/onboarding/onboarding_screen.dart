@@ -7,6 +7,7 @@ import '../../core/settings/settings_keys.dart';
 import '../../core/services/haptic_service.dart';
 import '../../core/theme/app_motion.dart';
 import '../../data/repositories/settings_repository.dart';
+import 'journal_mark_path.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -21,22 +22,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   static const _pages = [
     (
-      icon: Icons.edit_rounded,
+      icon: null,
       title: '말하지 못한 마음을\n꺼내놓는 곳',
       subtitle: '짧아도, 길어도, 정리되지 않은 이야기여도 괜찮아요',
-      accentColor: Color(0xFF5B8A6A),
     ),
     (
-      icon: Icons.auto_graph_rounded,
+      icon: Icons.show_chart_rounded,
       title: '감정을\n돌아봐요',
       subtitle: '기록한 날의 감정을 히트맵과 통계로 돌아봐요',
-      accentColor: Color(0xFF6B8A8A),
     ),
     (
-      icon: Icons.shield_rounded,
+      icon: Icons.archive_outlined,
       title: '기록을\n보관해요',
       subtitle: '자체 서버로 기록을 전송하지 않아요. 앱 삭제나 기기 분실에 대비해 텍스트 기록을 내보내세요',
-      accentColor: Color(0xFF8A7E6B),
     ),
   ];
 
@@ -59,6 +57,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final isLastPage = _currentPage == _pages.length - 1;
     final reduceMotion = AppMotion.reduceMotion(context);
     final motionDuration = AppMotion.durationFor(context, AppMotion.standard);
@@ -97,6 +96,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 },
                 itemBuilder: (context, index) {
                   final page = _pages[index];
+                  final (badge, mark) = switch (index) {
+                    0 => (colors.primaryContainer, colors.onPrimaryContainer),
+                    1 => (colors.tertiaryContainer, colors.onTertiaryContainer),
+                    _ => (
+                      colors.secondaryContainer,
+                      colors.onSecondaryContainer,
+                    ),
+                  };
                   return AnimatedBuilder(
                     animation: _pageController,
                     builder: (context, child) {
@@ -110,7 +117,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         icon: page.icon,
                         title: page.title,
                         subtitle: page.subtitle,
-                        accentColor: page.accentColor,
+                        badgeColor: badge,
+                        markColor: mark,
                         animationValue: value,
                         theme: theme,
                       );
@@ -209,10 +217,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
 /// Individual onboarding page with scale/fade animations driven by scroll.
 class _OnboardingPage extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
   final String title;
   final String subtitle;
-  final Color accentColor;
+  final Color badgeColor;
+  final Color markColor;
   final double animationValue; // 0.0 (off-screen) → 1.0 (centered)
   final ThemeData theme;
 
@@ -220,7 +229,8 @@ class _OnboardingPage extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
-    required this.accentColor,
+    required this.badgeColor,
+    required this.markColor,
     required this.animationValue,
     required this.theme,
   });
@@ -246,7 +256,6 @@ class _OnboardingPage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Animated icon with double ring
                   Transform.scale(
                     scale: iconScale,
                     child: Opacity(
@@ -255,27 +264,16 @@ class _OnboardingPage extends StatelessWidget {
                         width: 72,
                         height: 72,
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: accentColor.withValues(alpha: 0.08),
-                          border: Border.all(
-                            color: accentColor.withValues(alpha: 0.15),
-                            width: 1.5,
-                          ),
+                          color: badgeColor,
+                          borderRadius: BorderRadius.circular(22),
                         ),
                         child: Center(
-                          child: Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: accentColor.withValues(alpha: 0.12),
-                            ),
-                            child: Icon(
-                              icon,
-                              size: 32,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ),
+                          child: icon == null
+                              ? CustomPaint(
+                                  size: const Size.square(40),
+                                  painter: _JournalMarkPainter(markColor),
+                                )
+                              : Icon(icon, size: 32, color: markColor),
                         ),
                       ),
                     ),
@@ -320,4 +318,24 @@ class _OnboardingPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _JournalMarkPainter extends CustomPainter {
+  static final _mark = createJournalMarkPath();
+
+  final Color color;
+
+  const _JournalMarkPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / journalMarkViewBox);
+    canvas.drawPath(_mark, Paint()..color = color);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_JournalMarkPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

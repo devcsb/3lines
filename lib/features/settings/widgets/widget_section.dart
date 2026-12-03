@@ -31,7 +31,7 @@ class WidgetSection extends StatelessWidget {
             '홈 화면에 위젯을 추가하면 앱을 열지 않고도 '
             '오늘 기록 상태와 질문을 볼 수 있어요.',
             style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),

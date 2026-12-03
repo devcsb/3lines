@@ -2,7 +2,13 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart'
-    show FlutterError, LicenseEntryWithLineBreaks, LicenseRegistry;
+    show
+        FlutterError,
+        LicenseEntryWithLineBreaks,
+        LicenseRegistry,
+        TargetPlatform,
+        defaultTargetPlatform,
+        kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,12 +32,20 @@ Future<void> bootstrapAndRun() async {
 
   final db = AppDatabase();
   final settingsRepo = SettingsRepository(db);
-  // 라우터 첫 프레임 flash 방지를 위해 락 사용 여부와 온보딩 완료 여부를 미리
-  // 읽어 seed 한다(둘 다 단일 settings SELECT 라 저렴).
-  final (biometricEnabled, onboardingDone) = await (
+  final platform = defaultTargetPlatform;
+  final isMobile =
+      !kIsWeb &&
+      (platform == TargetPlatform.iOS || platform == TargetPlatform.android);
+  // 첫 화면에서 잠금, 온보딩, 저장된 테마가 뒤늦게 바뀌는 것을 막는다.
+  final (biometricEnabled, onboardingDone, themeSetting) = await (
     settingsRepo.isBiometricLockEnabled(),
     settingsRepo.isOnboardingDone(),
+    isMobile
+        ? settingsRepo.getThemeMode()
+        : Future<String>.value(ThemeMode.system.name),
   ).wait;
+  final initialThemeMode =
+      ThemeMode.values.asNameMap()[themeSetting] ?? ThemeMode.system;
 
   final photoService = PhotoService();
   unawaited(
@@ -48,7 +62,7 @@ Future<void> bootstrapAndRun() async {
         initialBiometricEnabledProvider.overrideWithValue(biometricEnabled),
         initialOnboardingDoneProvider.overrideWithValue(onboardingDone),
       ],
-      child: const ThreeLinesApp(),
+      child: ThreeLinesApp(initialThemeMode: initialThemeMode),
     ),
   );
 }

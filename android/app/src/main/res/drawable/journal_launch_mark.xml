@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="62dp" android:height="62dp"
+    android:viewportWidth="544" android:viewportHeight="544">
+    <group android:translateX="-240" android:translateY="-240">
+        <path android:fillColor="@color/journal_action" android:pathData="M346 284H418Q432 284 432 298V318Q432 332 418 332H367Q360 332 360 339V685Q360 692 367 692H418Q432 692 432 706V726Q432 740 418 740H346Q308 740 308 702V322Q308 284 346 284Z M476 348H736Q764 348 764 376Q764 404 736 404H476Q448 404 448 376Q448 348 476 348Z M476 484H684Q712 484 712 512Q712 540 684 540H476Q448 540 448 512Q448 484 476 484Z M476 620H628Q656 620 656 648Q656 676 628 676H476Q448 676 448 648Q448 620 476 620Z"/>
+    </group>
+</vector>

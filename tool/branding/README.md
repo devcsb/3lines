@@ -1,14 +1,30 @@
-# 3Lines launcher 원본
+# 3Lines 런처 원본
 
-`icon.json`이 색과 도형 좌표의 단일 원본입니다. 선택한 B '책등' 시안의 짙은 녹색 `#28332D`와 밝은 회색 `#E5E9DF`를 사용합니다. 왼쪽 책등과 길이가 줄어드는 세 줄을 각진 도형으로 표현합니다. 1024px 원본 캔버스를 Android adaptive layer의 중앙 72dp에 배치하며, 심볼은 중앙 66dp safe circle 안에 있습니다.
+## iOS 및 Android
 
-저장소 루트에서 macOS 기본 Swift/CoreGraphics로 재생성합니다. Flutter build, 외부 패키지, 원격 생성기는 필요하지 않습니다.
+모바일 아이콘의 도형은 [`app-icon.svg`](../../assets/branding/app-icon.svg), 앱과 시작 화면의 색상은 [`JournalPalette`](../../lib/core/theme/journal_palette.dart)에서 관리합니다. `sharp` 0.34.5를 사용할 수 있는 Node 환경에서 생성하거나 기존 파일을 검사합니다.
 
 ```sh
-swift tool/branding/generate_icons.swift
+node tool/branding/generate_mobile_icons.cjs
+node tool/branding/generate_mobile_icons.cjs --check
 ruby test/tool/release/launcher_assets_test.rb
 ```
 
-Android 기존 5개 density, iOS/macOS Contents.json의 모든 크기, web favicon/일반/maskable, Windows 6개 크기 ICO를 생성합니다. Android API26부터 배경색과 투명 vector foreground를 분리한 adaptive icon을 쓰고 API33부터 monochrome vector를 제공합니다. 알림에는 배경 없는 단색 `ic_stat_3lines`를 쓰며 리소스 축소 시에도 보존합니다. 낮은 API에서는 opaque legacy PNG를 씁니다. iOS/macOS PNG도 alpha 없는 RGB입니다. Preview 원/둥근사각은 대표 마스크이며 OEM의 실제 런처 표시까지 검증한 것은 아닙니다.
+| 에셋 | 디자인 기준 |
+| --- | --- |
+| iOS 기본과 검색·설정 아이콘, Android 레거시 PNG | 숲색 바탕에 민트색 책등과 세 줄을 두고, 작은 크기에서도 간격이 보이도록 도형을 광학 보정합니다. |
+| iOS 다크와 틴트 | 다크는 투명 바탕 위에 밝은 표식, 틴트는 회색조 표식을 사용해 시스템 처리를 받습니다. |
+| Android 적응형과 테마 아이콘 | 108dp 레이어에서 표식이 48dp 이상을 차지하고, 원형 마스크에 잘리지 않도록 중앙 66dp 안전 영역에 맞춥니다. 두 버전에 같은 도형을 씁니다. |
+| Android 상태 표시줄 | 24dp에서 책등과 세 줄이 붙어 보이지 않게 간격을 넓힌 흰색 표식을 사용합니다. |
+| iOS 및 Android 시작 화면 | 밝은 종이색과 어두운 종이색 위에 약 52pt 또는 52dp 표식을 가운데 배치합니다. Android 12 이상도 같은 크기로 보이도록 288dp 캔버스 안에서 크기를 조정합니다. |
+| 온보딩과 홈 위젯 | 온보딩 첫 장은 시작 화면과 같은 책등 표식을 첫 프레임부터 그립니다. iOS 및 Android 위젯은 밝은 종이색과 어두운 종이색, 강조색과 보조색을 앱과 공유합니다. Android 위젯 선택 화면은 작은 위젯 레이아웃을 미리 보여줍니다. |
 
-`previews/`의 48/192/1024와 adaptive circle/rounded를 재생성 후 시각 검토합니다. 색 프로필은 sRGB로 고정합니다. 임의 bitmap을 수정하는 도구가 아니라 단순 기하학 vector를 처음부터 렌더하는 코드입니다.
+## macOS, Windows 및 웹
+
+`icon.json`의 기존 책등 도형을 macOS Swift와 CoreGraphics로 렌더링합니다.
+
+```sh
+swift tool/branding/generate_icons.swift
+```
+
+이 명령은 macOS 런처, 웹 파비콘과 설치 아이콘, Windows 6개 크기 ICO 및 기존 도형 기준 `previews/`를 갱신합니다.

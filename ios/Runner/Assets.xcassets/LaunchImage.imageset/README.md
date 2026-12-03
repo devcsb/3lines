@@ -1,5 +1,3 @@
-# Launch Screen Assets
+# 3Lines 시작 화면 표식
 
-You can customize the launch screen with your own desired assets by replacing the image files in this directory.
-
-You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+기본과 다크 모드의 1x, 2x, 3x 표식은 저장소 루트에서 `node tool/generate_app_icons.cjs`로 생성한다. 책등과 세 줄의 경로는 `assets/branding/app-icon.svg`를 읽는다.

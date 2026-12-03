@@ -92,10 +92,10 @@ struct ThreeLinesProvider: TimelineProvider {
 struct ThreeLinesWidgetEntryView: View {
   var entry: ThreeLinesEntry
 
-  private let sage = Color(red: 0.357, green: 0.431, blue: 0.365)
-  private let ink = Color(red: 0.110, green: 0.106, blue: 0.102)
-  private let muted = Color(red: 0.361, green: 0.353, blue: 0.341)
-  private let chipFill = Color(red: 0.910, green: 0.941, blue: 0.914)
+  private let action = Color("JournalAction")
+  private let ink = Color("JournalInk")
+  private let muted = Color("JournalMuted")
+  private let chipFill = Color("JournalChip")
 
   var body: some View {
     switch entry.family {
@@ -111,7 +111,7 @@ struct ThreeLinesWidgetEntryView: View {
       VStack(alignment: .leading, spacing: 6) {
         Text("3Lines")
           .font(.caption.weight(.semibold))
-          .foregroundStyle(sage)
+          .foregroundStyle(action)
         Text(entry.streakLabel)
           .font(.title2.weight(.bold))
           .foregroundStyle(ink)
@@ -130,7 +130,7 @@ struct ThreeLinesWidgetEntryView: View {
       HStack {
         Text("3Lines")
           .font(.caption.weight(.semibold))
-          .foregroundStyle(sage)
+          .foregroundStyle(action)
         Spacer()
         Text(entry.streakLabel)
           .font(.subheadline.weight(.bold))
@@ -155,7 +155,7 @@ struct ThreeLinesWidgetEntryView: View {
       if entry.isCompleted {
         Text(completedHint)
           .font(.caption.weight(.semibold))
-          .foregroundStyle(Color(red: 0.357, green: 0.541, blue: 0.416))
+          .foregroundStyle(action)
           .frame(maxWidth: .infinity, alignment: .center)
       } else {
         HStack(spacing: 4) {
@@ -181,7 +181,7 @@ struct ThreeLinesWidgetEntryView: View {
     Link(destination: URL(string: "threelines://today?emotion=\(value)")!) {
       Text(title)
         .font(.caption2.weight(.semibold))
-        .foregroundStyle(Color(red: 0.239, green: 0.310, blue: 0.247))
+        .foregroundStyle(ink)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
         .background(chipFill)
@@ -196,9 +196,7 @@ struct ThreeLinesWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: ThreeLinesProvider()) { entry in
       ThreeLinesWidgetEntryView(entry: entry)
-        .widgetBackground(
-          Color(red: 0.969, green: 0.961, blue: 0.941)
-        )
+        .widgetBackground(Color("JournalPaper"))
     }
     .configurationDisplayName("3Lines")
     .description("오늘 질문, 스트릭, 빠른 감정 선택")

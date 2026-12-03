@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="3Lines"
-            android:textColor="#5B6E5D"
+            android:textColor="@color/journal_action"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0일"
-            android:textColor="#1C1B1A"
+            android:textColor="@color/journal_ink"
             android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -41,7 +41,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="오늘 아직이에요"
-        android:textColor="#5C5A57"
+        android:textColor="@color/journal_muted"
         android:textSize="12sp" />
 
     <TextView
@@ -53,7 +53,7 @@
         android:ellipsize="end"
         android:maxLines="3"
         android:text="오늘 감사한 작은 것 하나는?"
-        android:textColor="#1C1B1A"
+        android:textColor="@color/journal_ink"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="오늘 기록 완료"
-        android:textColor="#5B8A6A"
+        android:textColor="@color/journal_action"
         android:textSize="12sp"
         android:textStyle="bold"
         android:visibility="gone" />
